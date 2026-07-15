@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BağlamAcord — Destek</title>
+<style>
+  :root {
+    --bg:#FAF7F4; --surface:#FFFFFF; --text:#1E1915; --muted:#6E645B; --border:#ECE3DB;
+    --accent:#C2481E; --accent-brand:#FF6B36;
+    --good-bg:#EEF6EF; --good-br:#CFE6D1; --good-tx:#1F6A32;
+    --radius:14px; --maxw:45rem;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#14100C; --surface:#1C1611; --text:#F2EDE8; --muted:#A99E94; --border:#2C241D;
+      --accent:#FF8452; --good-bg:#16241A; --good-br:#2C4632; --good-tx:#7FCB8E;
+    }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--sans);
+    font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:clamp(2rem,5vw,4.5rem) clamp(1.1rem,4vw,2rem) 4rem; }
+  .masthead { border-bottom:1px solid var(--border); padding-bottom:1.8rem; margin-bottom:2.4rem; }
+  .brand { display:inline-flex; align-items:center; gap:.6rem; margin-bottom:1.6rem; }
+  .brand-mark {
+    width:34px; height:34px; border-radius:9px; flex:none;
+    background:linear-gradient(150deg,var(--accent-brand),#B8360F);
+    display:grid; place-items:center; color:#fff; font-size:18px;
+    box-shadow:0 2px 8px rgba(184,54,15,.28);
+  }
+  .brand-name { font-weight:700; letter-spacing:-.01em; font-size:1.05rem; }
+  .eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 .5rem; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(2rem,6vw,2.9rem); line-height:1.1; letter-spacing:-.015em; margin:0 0 .7rem; text-wrap:balance; }
+  .lede { color:var(--muted); font-size:1.05rem; margin:0; }
+  section { margin-bottom:2.4rem; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.32rem; letter-spacing:-.01em; margin:0 0 .7rem; }
+  p { margin:0 0 1rem; }
+  a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; }
+  ul { margin:0 0 1rem; padding-left:0; list-style:none; }
+  li { position:relative; padding-left:1.4rem; margin-bottom:.55rem; }
+  li::before { content:""; position:absolute; left:.2rem; top:.72em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .card {
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:1.4rem 1.5rem; margin:0 0 1.4rem;
+  }
+  .card h2 { margin-top:0; }
+  .mail {
+    display:inline-block; font-family:var(--mono); font-size:1rem; margin-top:.3rem;
+    padding:.55rem .9rem; border:1px solid var(--border); border-radius:10px;
+    background:var(--bg); text-decoration:none;
+  }
+  footer { border-top:1px solid var(--border); margin-top:3rem; padding-top:1.6rem; color:var(--muted); font-size:.88rem; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">♪</span>
+      <span class="brand-name">BağlamAcord</span>
+    </div>
+    <p class="eyebrow">Destek</p>
+    <h1>Yardıma mı ihtiyacın var?</h1>
+    <p class="lede">Bağlama için akort, metronom, referans ton ve repertuar — tek uygulamada, çevrimdışı ve ücretsiz.</p>
+  </header>
+
+  <div class="card">
+    <h2>Bize ulaşın</h2>
+    <p>Bir sorunuz, öneriniz ya da hata bildiriminiz mi var? E-posta ile yazın, en kısa sürede dönüş yapalım.</p>
+    <a class="mail" href="mailto:destek@baglamakord.com">destek@baglamakord.com</a>
+  </div>
+
+  <section>
+    <h2>Sık sorulanlar</h2>
+    <p><strong>Akort mikrofonu çalışmıyor?</strong><br>
+    Uygulamaya mikrofon izni verdiğinizden emin olun: Ayarlar › BağlamAcord › Mikrofon. Sessiz bir ortamda ve telinizi net çalarak deneyin.</p>
+    <p><strong>Notalar açılmıyor?</strong><br>
+    Repertuardaki notalar notaarsivleri.com üzerinden açılır ve internet bağlantısı gerektirir. Akort, metronom ve referans ton internetsiz çalışır.</p>
+    <p><strong>Uygulama ücretli mi?</strong><br>
+    Hayır. BağlamAcord tamamen ücretsizdir; reklam yok, hesap yok, takip yok.</p>
+  </section>
+
+  <section>
+    <h2>Yasal</h2>
+    <ul>
+      <li><a href="./privacy.html">Gizlilik Politikası</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    © 2026 Samet Gencel · BağlamAcord · Anadolu müziğini yaşatmak için.
+  </footer>
+</div>
+</body>
+</html>

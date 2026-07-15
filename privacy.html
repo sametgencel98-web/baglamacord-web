@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BağlamAcord — Gizlilik Politikası</title>
+<style>
+  :root {
+    --bg:        #FAF7F4;
+    --surface:   #FFFFFF;
+    --text:      #1E1915;
+    --muted:     #6E645B;
+    --border:    #ECE3DB;
+    --accent:    #C2481E;   /* okunaklı kiremit (link/vurgu) */
+    --accent-brand: #FF6B36; /* marka turuncusu (rozet) */
+    --good-bg:   #EEF6EF;
+    --good-br:   #CFE6D1;
+    --good-tx:   #1F6A32;
+    --radius: 14px;
+    --maxw: 45rem;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:      #14100C;
+      --surface: #1C1611;
+      --text:    #F2EDE8;
+      --muted:   #A99E94;
+      --border:  #2C241D;
+      --accent:  #FF8452;
+      --good-bg: #16241A;
+      --good-br: #2C4632;
+      --good-tx: #7FCB8E;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:#FAF7F4; --surface:#FFFFFF; --text:#1E1915; --muted:#6E645B; --border:#ECE3DB;
+    --accent:#C2481E; --good-bg:#EEF6EF; --good-br:#CFE6D1; --good-tx:#1F6A32;
+  }
+  :root[data-theme="dark"] {
+    --bg:#14100C; --surface:#1C1611; --text:#F2EDE8; --muted:#A99E94; --border:#2C241D;
+    --accent:#FF8452; --good-bg:#16241A; --good-br:#2C4632; --good-tx:#7FCB8E;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.1rem, 4vw, 2rem) 4rem;
+  }
+
+  /* Başlık bloğu */
+  .masthead { border-bottom: 1px solid var(--border); padding-bottom: 1.8rem; margin-bottom: 2.4rem; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.6rem; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px; flex: none;
+    background: linear-gradient(150deg, var(--accent-brand), #B8360F);
+    display: grid; place-items: center; color: #fff; font-size: 18px;
+    box-shadow: 0 2px 8px rgba(184,54,15,.28);
+  }
+  .brand-name { font-weight: 700; letter-spacing: -.01em; font-size: 1.05rem; }
+  .eyebrow {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 .5rem;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 6vw, 2.9rem);
+    line-height: 1.1; letter-spacing: -.015em; margin: 0 0 .7rem; text-wrap: balance;
+  }
+  .meta { color: var(--muted); font-size: .92rem; margin: 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+
+  /* Özet kutusu */
+  .tldr {
+    background: var(--good-bg); border: 1px solid var(--good-br);
+    border-radius: var(--radius); padding: 1.1rem 1.25rem; margin: 0 0 2.6rem;
+    display: flex; gap: .85rem; align-items: flex-start;
+  }
+  .tldr .dot { color: var(--good-tx); font-size: 1.2rem; line-height: 1.5; flex: none; }
+  .tldr p { margin: 0; font-size: .96rem; }
+  .tldr strong { color: var(--good-tx); }
+
+  section { margin-bottom: 2.4rem; }
+  h2 {
+    font-family: var(--serif); font-weight: 600; font-size: 1.32rem;
+    letter-spacing: -.01em; margin: 0 0 .7rem; display: flex; gap: .7rem; align-items: baseline;
+  }
+  h2 .num {
+    font-family: var(--mono); font-size: .78rem; color: var(--accent);
+    font-weight: 400; letter-spacing: .05em;
+  }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  ul { margin: 0 0 1rem; padding-left: 0; list-style: none; }
+  li { position: relative; padding-left: 1.4rem; margin-bottom: .55rem; }
+  li::before {
+    content: ""; position: absolute; left: .2rem; top: .72em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .k { font-family: var(--mono); font-size: .86em; background: var(--surface);
+       border: 1px solid var(--border); border-radius: 6px; padding: .05em .4em; }
+
+  footer {
+    border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1.6rem;
+    color: var(--muted); font-size: .88rem;
+  }
+  footer a { color: var(--muted); }
+
+  .en {
+    margin-top: 2.4rem; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.3rem 1.4rem;
+  }
+  .en h3 { margin: 0 0 .6rem; font-size: 1rem; font-family: var(--sans); }
+  .en p { font-size: .92rem; color: var(--muted); margin-bottom: .6rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">♪</span>
+      <span class="brand-name">BağlamAcord</span>
+    </div>
+    <p class="eyebrow">Gizlilik Politikası</p>
+    <h1>Verileriniz sizde kalır</h1>
+    <p class="meta">Yürürlük tarihi: <strong>15 Temmuz 2026</strong> · Sürüm 1.0</p>
+  </header>
+
+  <div class="tldr">
+    <span class="dot" aria-hidden="true">●</span>
+    <p><strong>Kısaca:</strong> BağlamAcord hiçbir kişisel verinizi toplamaz, saklamaz veya satmaz. Hesap açmanız gerekmez. Mikrofon yalnızca cihazınızda akort için kullanılır; hiçbir ses kaydedilmez veya gönderilmez.</p>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span> Sorumlu</h2>
+    <p>Bu uygulama <strong>Samet Gencel</strong> tarafından geliştirilmiştir. Gizliliğinizle ilgili her türlü soru için <a href="mailto:destek@baglamakord.com">destek@baglamakord.com</a> adresinden ulaşabilirsiniz.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Topladığımız veriler</h2>
+    <p>Hiçbiri. BağlamAcord; adınız, e-postanız, konumunuz, kişileriniz veya cihaz tanımlayıcılarınız dahil <strong>hiçbir kişisel veriyi toplamaz</strong>. Analitik, reklam ve takip teknolojisi (IDFA vb.) kullanmaz.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Mikrofon</h2>
+    <p>Akort özelliği, çaldığınız telin frekansını tespit etmek için mikrofonu kullanır. Bu ses <strong>yalnızca cihazınızda, gerçek zamanlı olarak</strong> işlenir. Hiçbir ses kaydı oluşturulmaz, saklanmaz veya herhangi bir sunucuya gönderilmez. Mikrofon iznini istediğiniz zaman cihaz ayarlarından kaldırabilirsiniz; bu durumda yalnızca akort özelliği çalışmaz.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> İnternet bağlantısı</h2>
+    <p>Akort, metronom ve referans ton özellikleri <strong>internet olmadan</strong> çalışır. Yalnızca repertuardaki bir eserin notasını görüntülemek istediğinizde uygulama <span class="k">notaarsivleri.com</span> adresine bağlanır. Bu sırada hiçbir kişisel veriniz gönderilmez; yalnızca standart bir web isteği yapılır. İlgili sitenin içerikleri ve gizlilik uygulamaları o sitenin sorumluluğundadır.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> Cihazda saklanan ayarlar</h2>
+    <p>Tercihleriniz (tema seçimi, titreşim, akort hassasiyeti gibi) yalnızca cihazınızda, işletim sisteminin standart ayar deposunda tutulur. Bu bilgiler bizimle veya üçüncü taraflarla paylaşılmaz ve uygulamayı sildiğinizde silinir.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span> Çocukların gizliliği</h2>
+    <p>Uygulama her yaştan kullanıcıya uygundur ve hiç kimseden veri toplamadığı için çocuklardan da veri toplamaz.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span> Değişiklikler</h2>
+    <p>Bu politikayı zaman zaman güncelleyebiliriz. Önemli bir değişiklik olduğunda yürürlük tarihini güncelleriz. Uygulamanın gelecekteki sürümlerinde yeni özellikler (örneğin video dersler) eklenirse, veri işleme değişirse bu politika buna göre yenilenir.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span> İletişim</h2>
+    <p>Sorularınız için: <a href="mailto:destek@baglamakord.com">destek@baglamakord.com</a></p>
+  </section>
+
+  <div class="en">
+    <h3>English summary</h3>
+    <p><strong>BağlamAcord collects no personal data.</strong> No account is required. The microphone is used only on-device for real-time tuning; no audio is recorded, stored, or transmitted. There is no analytics, advertising, or tracking.</p>
+    <p>Tuning, metronome, and reference-tone features work offline. The app connects to <span class="k">notaarsivleri.com</span> only when you choose to view a song's sheet music; no personal data is sent. Preferences are stored locally on your device.</p>
+    <p>Contact: <a href="mailto:destek@baglamakord.com">destek@baglamakord.com</a></p>
+  </div>
+
+  <footer>
+    © 2026 Samet Gencel · BağlamAcord · Anadolu müziğini yaşatmak için. · <a href="./">Ana sayfa</a>
+  </footer>
+</div>
+</body>
+</html>
